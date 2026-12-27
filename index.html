@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WUQU STAR · Ziwei BaZi Kline — Live Demo</title>
+<link rel="stylesheet" href="https://wuqustar.com/wp-content/themes/aeon/style.css">
 <style>
   :root{--bg:#FBF9F5;--panel:#fff;--text:#1F1E1B;--sub:#7A756B;--line:#E5E0D6;--gold:#8A6100;--red:#B02A1E;--green:#1F7A55}
   *{box-sizing:border-box}
@@ -32,11 +33,6 @@
   th{font-size:10px;letter-spacing:.14em;color:var(--sub);font-weight:500;text-transform:uppercase}
   .stars{font-size:12px}
   .stars i{font-style:normal;color:var(--gold);font-size:10px;margin-left:4px}
-  .pillars{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .pillar{border:1px solid var(--line);padding:10px 18px;text-align:center;min-width:84px;background:var(--panel)}
-  .pillar b{display:block;font:26px/1.3 Georgia,"Songti SC",serif}
-  .pillar span{font-size:10px;letter-spacing:.14em;color:var(--sub)}
-  .pillar.is-day{border-color:var(--gold);color:var(--gold)}
   .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
   .tile{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
   .tile h3{font:400 13px Georgia,"Songti SC",serif;margin:0 0 6px;color:var(--gold)}
@@ -45,6 +41,17 @@
   .match-ok{color:var(--green);font-weight:600}
   .match-no{color:var(--red);font-weight:600}
   pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px;color:var(--sub);background:var(--bg);padding:12px;border:1px solid var(--line);margin:10px 0 0}
+  .report-part{margin-bottom:22px}
+  .hook{
+    display:none;margin-top:40px;padding:30px 28px;text-align:center;
+    background:#FCF8EC;border:1px solid #D9BE7A;
+  }
+  .hook.is-on{display:block}
+  .hook .kicker{color:#8A6100}
+  .hook h2{font:400 26px/1.3 Georgia,"Songti SC",serif;margin:10px 0 8px}
+  .hook p{color:var(--sub);margin:0 auto 18px;max-width:620px}
+  .hook .btn{display:inline-block;padding:12px 26px;background:var(--text);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.12em;margin:0 6px 8px}
+  .hook .btn.alt{background:none;color:var(--text);border:1px solid var(--text)}
   .fine{font-size:11px;color:var(--sub);margin-top:26px}
   a{color:var(--gold)}
   @media(max-width:640px){table{font-size:11.5px}th,td{padding:7px 6px}}
@@ -71,16 +78,16 @@
   </div>
 
   <section class="sec" id="sec-ziwei">
-    <div class="sec-hd"><span class="idx">01</span><h2>紫微斗数 · Zi Wei Dou Shu</h2><span class="en">Twelve Palaces</span></div>
+    <div class="sec-hd"><span class="idx">01</span><h2>紫微斗数 · Zi Wei Dou Shu</h2><span class="en">Twelve Palaces &amp; Life Foundation</span></div>
     <div class="meta" id="ziwei-meta"></div>
     <div style="overflow-x:auto"><table><thead><tr><th>Palace</th><th>Stem / Branch</th><th>Major Stars</th><th>Decade</th></tr></thead><tbody id="ziwei-body"></tbody></table></div>
+    <div class="report-part" id="ziwei-foundation" style="margin-top:22px"></div>
   </section>
 
   <section class="sec" id="sec-bazi">
-    <div class="sec-hd"><span class="idx">02</span><h2>八字 · Four Pillars</h2><span class="en">BaZi &amp; True Solar Time</span></div>
-    <div class="meta" id="bazi-meta"></div>
-    <div class="pillars" id="bazi-pillars"></div>
-    <pre id="bazi-resolved"></pre>
+    <div class="sec-hd"><span class="idx">02</span><h2>八字 · Four Pillars</h2><span class="en">Chart · Five Elements · Favourable Energy · Ten Gods</span></div>
+    <div class="report-part" id="bazi-cover"></div>
+    <div class="report-part" id="bazi-focus"></div>
   </section>
 
   <section class="sec" id="sec-bazhai">
@@ -95,9 +102,22 @@
     <pre id="meihua-process"></pre>
   </section>
 
-  <p class="fine">Also online: <a href="https://wuqustar.com/destiny/" target="_blank" rel="noopener">Lines of Fate</a> ·
-    <a href="https://wuqustar.com/fengshui/" target="_blank" rel="noopener">Feng Shui Compass</a> ·
-    <a href="https://wuqustar.com/product/custom-crystal-bracelet/" target="_blank" rel="noopener">Five-Element Custom Bracelet</a></p>
+  <section class="sec" id="sec-lines">
+    <div class="sec-hd"><span class="idx">05</span><h2>Strength · Timing · Lines of Fate</h2><span class="en">Preview of Full Destiny Report</span></div>
+    <div class="report-part" id="report-fortune"></div>
+    <div class="report-part" id="report-boost"></div>
+    <div class="report-part" id="report-kline"></div>
+  </section>
+
+  <div class="hook" id="hook">
+    <div class="kicker">WUQU STAR · Full Experience</div>
+    <h2>See the complete report on wuqustar.com</h2>
+    <p>This open demo shows the first 3 decades and the core charting layers. The full free report on our site includes all 8 decades of Lines of Fate, printable PDF, email guide, Five-Element custom bracelet matching and the Feng Shui compass.</p>
+    <a class="btn" href="https://wuqustar.com/free-bazi-calculator/" target="_blank" rel="noopener">OPEN FREE FULL REPORT →</a>
+    <a class="btn alt" href="https://wuqustar.com/product/custom-crystal-bracelet/" target="_blank" rel="noopener">CUSTOM FIVE-ELEMENT BRACELET →</a>
+    <p style="font-size:11px;margin-top:14px">中文完整版、全部 8 段人生K线图与风水罗盘，请前往官网体验。</p>
+  </div>
+
   <p class="fine">Traditional Chinese metaphysics is presented for cultural research and engineering purposes only. No outcomes are predicted; not medical, financial or legal advice.</p>
 </div>
 
@@ -108,6 +128,12 @@
 <script src="src/engine/astro.js"></script>
 <script src="src/engine/bazhai.js"></script>
 <script src="src/engine/meihua.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/report-copy.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/report-rules.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/kline-web.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/report-fortune.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/report-web.js"></script>
+<script src="https://wuqustar.com/wp-content/themes/aeon/assets/js/preview-render.js"></script>
 <script>
 (function () {
   var cSel = document.getElementById('birth-country');
@@ -154,7 +180,7 @@
     var chart = res.chart, resolved = res.resolved;
     var parts = chart.chineseDate.trim().split(/\s+/);
 
-    /* 01 · 紫微斗数 */
+    /* 01 · 紫微斗数（十二宫 + 人生底色） */
     html('ziwei-meta', '<span>Soul / Body: <b>' + esc(chart.soul) + ' · ' + esc(chart.body) + '</b></span>'
       + '<span>Five-Element Class: <b>' + esc(chart.fiveElementsClass) + '</b></span>'
       + '<span>Zodiac: <b>' + esc(chart.zodiac) + '</b></span>');
@@ -168,16 +194,6 @@
         + '<td class="stars">' + stars + '</td><td>' + esc(dr) + '</td></tr>';
     }).join(''));
 
-    /* 02 · 八字 */
-    html('bazi-meta', '<span>Solar: <b>' + esc(chart.solarDate) + ' ' + esc(chart.timeRange) + '</b></span>'
-      + '<span>Lunar: <b>' + esc(chart.lunarDate) + '</b></span>'
-      + '<span>Day Master: <b>' + esc(parts[2] ? parts[2].charAt(0) : '') + '</b></span>');
-    var labels = ['Year', 'Month', 'Day', 'Hour'];
-    html('bazi-pillars', parts.map(function (p, i) {
-      return '<div class="pillar' + (i === 2 ? ' is-day' : '') + '"><span>' + labels[i] + '</span><b>' + esc(p) + '</b></div>';
-    }).join(''));
-    txt('bazi-resolved', JSON.stringify(resolved, null, 2));
-
     /* 03 · 八宅风水 */
     var deg = parseFloat(document.getElementById('door-degree').value);
     var bz = window.AeonBazhai.generateBazhai({ birthYear: input.year, gender: input.gender, doorDegree: isNaN(deg) ? 180 : deg });
@@ -186,7 +202,7 @@
       + '<div class="tile"><h3>门向 · Door</h3><p><b>' + esc(bz.door.dir) + '</b> ' + esc(bz.door.mountain) + ' (' + esc(bz.door.degreeText) + ')</p><p>门卦 ' + esc(bz.door.gua) + '</p></div>'
       + '<div class="tile"><h3>宅卦 · House Gua</h3><p><b>' + esc(bz.house.name) + '</b> · ' + esc(bz.house.group) + '</p><p>伏位 ' + esc(bz.house.fuweiDir) + '</p></div>'
       + '<div class="tile"><h3>命卦 · Life Gua</h3><p><b>' + esc(bz.ming.name) + '</b> · ' + esc(bz.ming.group) + '</p><p>' + esc(bz.ming.gender) + ' · ' + esc(bz.ming.birthYear) + '</p></div>'
-      + '<div class="tile"><h3>匹配 · Match</h3><p class="' + (ok ? 'match-ok' : 'match-no') + '">' + (ok ? '东四宅配东四命 / 西四宅配西四命' : '宅卦与命卦不同组') + '</p></div>');
+      + '<div class="tile"><h3>匹配 · Match</h3><p class="' + (ok ? 'match-ok' : 'match-no') + '">' + (ok ? 'Same group (东四/西四相配)' : 'Different groups (宅命不同组)') + '</p></div>');
     txt('bazhai-stars', '命卦八方星位 · Life Gua stars\n' + JSON.stringify(bz.ming.stars, null, 2)
       + '\n\n宅卦八方星位 · House Gua stars\n' + JSON.stringify(bz.house.stars, null, 2));
 
@@ -206,7 +222,16 @@
       + '<div class="tile"><h3>体用 · Ti / Yong</h3><p>动爻 <b>' + esc(d.dongYao) + '</b> · 月令 <b>' + esc(yueLing) + '</b></p><p>' + esc(a.season || '') + '</p></div>');
     txt('meihua-process', (d.process || []).join('\n'));
 
-    ['sec-ziwei', 'sec-bazi', 'sec-bazhai', 'sec-meihua'].forEach(show);
+    /* 02 & 05 · 官网完整报告渲染层（商业规则托管在官网，不在公开仓库） */
+    var pv = window.AeonPreview.render(input);
+    html('ziwei-foundation', pv.foundation);
+    html('bazi-cover', pv.baziCover);
+    html('bazi-focus', pv.focus);
+    html('report-fortune', pv.fortune);
+    html('report-boost', pv.boost);
+    html('report-kline', pv.kline);
+
+    ['sec-ziwei', 'sec-bazi', 'sec-bazhai', 'sec-meihua', 'sec-lines', 'hook'].forEach(show);
   });
 })();
 </script>
