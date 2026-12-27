@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+.playwright-cli/
+.playwright-mcp/
+*.png
+*.jpg
+*.mp4

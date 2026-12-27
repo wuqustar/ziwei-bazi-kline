@@ -1,0 +1,32 @@
+THIRD-PARTY ATTRIBUTIONS
+========================
+
+This repository bundles browser builds of third-party / derived calendar and
+charting code. Attribution and original licenses are preserved below.
+
+1. iztro-engine.js
+   - Bundled browser build of the iztro Zi Wei Dou Shu / lunisolar library.
+   - Upstream project: https://github.com/iztro/iztro
+   - Original license: MIT (Copyright (c) iztro contributors).
+   - Exposed in this bundle as window.AeonIztro.
+
+2. birthplaces.js
+   - City-level longitude/latitude dataset derived from the ziwei-chart project.
+   - Upstream project: https://github.com/ziweiknows/ziwei-chart (or its source
+     dataset as credited in the original file header).
+   - Exposed in this bundle as window.AeonBirthplaces.
+
+3. places-world.js
+   - Country / city dataset bundled for browser use, derived from the same
+     calendar toolchain; see inline header.
+   - Exposed as window.AeonPlaces and window.AeonBirthplaces.
+
+4. astro.js
+   - Browser port of the charting facade aligned with the 文墨天机 / ziwei-chart
+     school conventions; see inline header for its original provenance.
+   - Exposed as window.AeonAstro.
+
+Original integration, documentation and demo by WUQU STAR (https://wuqustar.com/)
+are licensed under the MIT License (see LICENSE). No claim is made over upstream
+third-party code or datasets beyond the modifications needed to bundle them for
+the browser.

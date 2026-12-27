@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aeon Bazi Engine — Demo</title>
+<style>
+  :root{--bg:#FBF9F5;--panel:#fff;--text:#1F1E1B;--sub:#7A756B;--line:#E5E0D6;--gold:#8A6100}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+  .kicker{font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  h1{font:400 clamp(28px,5vw,42px)/1.25 Georgia,"Songti SC",serif;margin:14px 0 10px}
+  .lead{color:var(--sub);margin:0 0 22px}
+  .cta{display:inline-block;padding:10px 18px;background:var(--text);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.1em;margin-bottom:28px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  label{display:block;font-size:11px;letter-spacing:.12em;color:var(--sub);margin-bottom:5px}
+  input,select{width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+  .full{grid-column:1/-1}
+  button{margin-top:18px;padding:11px 26px;border:none;background:var(--text);color:#fff;font:inherit;letter-spacing:.14em;cursor:pointer}
+  .out{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:none}
+  .pillars{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .pillar{border:1px solid var(--line);padding:10px 16px;text-align:center;min-width:72px}
+  .pillar b{display:block;font:24px/1.3 Georgia,"Songti SC",serif}
+  .pillar span{font-size:10px;letter-spacing:.14em;color:var(--sub)}
+  .pillar.is-day{border-color:var(--gold);color:var(--gold)}
+  pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--sub);background:var(--bg);padding:12px;border:1px solid var(--line)}
+  .fine{font-size:11px;color:var(--sub);margin-top:24px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">WUQU STAR · Open Engine</div>
+  <h1>Aeon Bazi Engine</h1>
+  <p class="lead">Deterministic Four Pillars &amp; Zi Wei Dou Shu charting — True Solar Time, solar-term month boundaries, historical DST.</p>
+  <a class="cta" href="https://wuqustar.com/free-bazi-calculator/" target="_blank" rel="noopener">TRY THE FULL ONLINE CALCULATOR →</a>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="birth-date">Date of Birth</label><input type="date" id="birth-date" value="1985-05-08"></div>
+      <div><label for="birth-time">Time of Birth</label><input type="time" id="birth-time" value="10:30"></div>
+      <div><label for="birth-country">Country</label><select id="birth-country"></select></div>
+      <div><label for="birth-city">City</label><select id="birth-city"></select></div>
+      <div><label for="gender">Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+      <div class="full"><label><input type="checkbox" id="true-solar" checked> Enable True Solar Time correction</label></div>
+    </div>
+    <button type="button" id="go">GENERATE CHART</button>
+    <div class="out" id="out"></div>
+  </div>
+
+  <p class="fine">Also online: <a href="https://wuqustar.com/destiny/" target="_blank" rel="noopener">Lines of Fate</a> ·
+    <a href="https://wuqustar.com/fengshui/" target="_blank" rel="noopener">Feng Shui Compass</a> ·
+    <a href="https://wuqustar.com/product/custom-crystal-bracelet/" target="_blank" rel="noopener">Five-Element Custom Bracelet</a></p>
+  <p class="fine">Traditional Chinese metaphysics is presented for cultural research and engineering purposes only. No outcomes are predicted; not medical, financial or legal advice.</p>
+</div>
+
+<script src="src/engine/places-world.js"></script>
+<script src="src/engine/birthplaces.js"></script>
+<script src="src/engine/iztro-engine.js"></script>
+<script src="src/engine/lunar.js"></script>
+<script src="src/engine/astro.js"></script>
+<script src="src/engine/bazhai.js"></script>
+<script src="src/engine/meihua.js"></script>
+<script>
+(function () {
+  var cSel = document.getElementById('birth-country');
+  var citySel = document.getElementById('birth-city');
+  function fillCities() {
+    citySel.innerHTML = '';
+    if (cSel.value === 'CN' && window.AeonBirthplaces) {
+      window.AeonBirthplaces.forEach(function (p) {
+        var o = document.createElement('option'); o.value = p.name; o.textContent = p.name; citySel.appendChild(o);
+      });
+      return;
+    }
+    (window.AeonPlaces ? window.AeonPlaces.cities : []).forEach(function (c) {
+      if (c.c !== cSel.value) return;
+      var o = document.createElement('option'); o.value = c.n; o.textContent = c.n + ' · ' + c.e; citySel.appendChild(o);
+    });
+  }
+  (window.AeonPlaces ? window.AeonPlaces.countries : []).forEach(function (c) {
+    var o = document.createElement('option'); o.value = c.code; o.textContent = c.name;
+    if (c.code === 'US') o.selected = true; cSel.appendChild(o);
+  });
+  cSel.addEventListener('change', fillCities);
+  fillCities();
+
+  document.getElementById('go').addEventListener('click', function () {
+    var d = document.getElementById('birth-date').value.split('-');
+    var t = document.getElementById('birth-time').value.split(':');
+    var input = {
+      year: +d[0], month: +d[1], day: +d[2], hour: +t[0], minute: +t[1],
+      gender: document.getElementById('gender').value,
+      country: cSel.value, birthplace: citySel.value,
+      enabled: document.getElementById('true-solar').checked
+    };
+    var res = window.AeonAstro.generateChart(input);
+    var parts = res.chart.chineseDate.trim().split(/\s+/);
+    var names = ['Year', 'Month', 'Day', 'Hour'];
+    var html = '<div class="pillars">' + parts.map(function (p, i) {
+      return '<div class="pillar' + (i === 2 ? ' is-day' : '') + '"><span>' + names[i] + '</span><b>' + p + '</b></div>';
+    }).join('') + '</div>'
+      + '<div>Solar date: ' + res.chart.solarDate + ' · ' + res.chart.timeRange
+      + ' · Five-Element class: ' + res.chart.fiveElementsClass + '</div>'
+      + '<pre>' + JSON.stringify(res.resolved, null, 2) + '</pre>';
+    var out = document.getElementById('out');
+    out.innerHTML = html;
+    out.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
