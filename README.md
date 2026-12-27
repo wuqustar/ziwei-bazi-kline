@@ -19,6 +19,26 @@ Built and maintained by [WUQU STAR](https://wuqustar.com/). Zero runtime depende
 - **Meihua Yi Shu (梅花易数)**: classic hexagram calculation.
 - **World birthplaces**: city-level longitude/latitude dataset for China, Singapore, Malaysia, the US and more.
 
+## Screenshots
+
+Real output from the [Live Demo](https://wuqustar.github.io/ziwei-bazi-kline/) — every chart is reproducible from the same birth details.
+
+### Zi Wei Dou Shu · Twelve Palaces & Life Foundation
+Twelve palaces with star brightness and birth-year 四化, followed by plain-English Life Foundation cards.
+![Zi Wei Dou Shu — Twelve Palaces and Life Foundation](docs/screenshots/01-ziwei-foundation.png)
+
+### BaZi · Four Pillars, Five Elements & Favourable Energy
+Four Pillars with the Day Master framed as "Your Energy", Five-Element distribution, favourable-element weights and the Ten Gods focus guide.
+![BaZi — Four Pillars and Favourable Energy](docs/screenshots/02-bazi-favorables.png)
+
+### Strengths · Energy-Boost Years · Lines of Fate
+Birth-year 禄 energy chain, twelve-year boost years, and the first three decades of the Lines of Fate annual candlestick chart. The full 8-decade report is on [wuqustar.com](https://wuqustar.com/destiny/).
+![Strengths, Energy-Boost Years and Lines of Fate](docs/screenshots/03-lines-of-fate.png)
+
+### BaZhai Feng Shui & Meihua Yi Shu
+House and life gua matching with eight-direction star tables, plus time-based hexagrams showing primary, nuclear and changed gua.
+![BaZhai Feng Shui and Meihua Yi Shu](docs/screenshots/04-bazhai-meihua.png)
+
 ## Quick start
 
 **Node.js:**
