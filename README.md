@@ -1,6 +1,6 @@
-# Aeon Bazi Engine
+# WUQU STAR · Ziwei BaZi Kline Engine
 
-**Aeon Bazi Engine is a deterministic, browser-native Four Pillars (BaZi) and Zi Wei Dou Shu charting engine with True Solar Time, solar-term month boundaries, historical DST, and 1982 Malaysia/Singapore UTC+7:30 handling.**
+**WUQU STAR Ziwei BaZi Kline (`ziwei-bazi-kline`) is a deterministic, browser-native Four Pillars (BaZi), Zi Wei Dou Shu and Lines of Fate charting engine with True Solar Time, solar-term month boundaries, historical DST, and 1982 Malaysia/Singapore UTC+7:30 handling.**
 
 > **Try it online → [Free Bazi Calculator](https://wuqustar.com/free-bazi-calculator/) · [Lines of Fate (annual candlestick chart)](https://wuqustar.com/destiny/) · [Feng Shui Compass](https://wuqustar.com/fengshui/) · [Five-Element Custom Bracelet](https://wuqustar.com/product/custom-crystal-bracelet/)**
 
