@@ -5,6 +5,6 @@
 node_modules/
 .playwright-cli/
 .playwright-mcp/
-*.png
 *.jpg
 *.mp4
+!docs/screenshots/*.png
