@@ -2,7 +2,9 @@
 
 **WUQU STAR Ziwei BaZi Kline (`ziwei-bazi-kline`) is a deterministic, browser-native Four Pillars (BaZi), Zi Wei Dou Shu and Lines of Fate charting engine with True Solar Time, solar-term month boundaries, historical DST, and 1982 Malaysia/Singapore UTC+7:30 handling.**
 
-> **Try it online → [Free Bazi Calculator](https://wuqustar.com/free-bazi-calculator/) · [Lines of Fate (annual candlestick chart)](https://wuqustar.com/destiny/) · [Feng Shui Compass](https://wuqustar.com/fengshui/) · [Five-Element Custom Bracelet](https://wuqustar.com/product/custom-crystal-bracelet/)**
+> **[Live Demo](https://wuqustar.github.io/ziwei-bazi-kline/) · [API Reference](docs/API.md) · [Tests](#verification)**
+>
+> **Try the full online tools → [Free Bazi Calculator](https://wuqustar.com/free-bazi-calculator/) · [Lines of Fate (annual candlestick chart)](https://wuqustar.com/destiny/) · [Feng Shui Compass](https://wuqustar.com/fengshui/) · [Five-Element Custom Bracelet](https://wuqustar.com/product/custom-crystal-bracelet/)**
 
 Built and maintained by [WUQU STAR](https://wuqustar.com/). Zero runtime dependencies — plain browser JavaScript, no build step, no backend, no API key. All calculations run locally in the browser; birth details never leave the device.
 
@@ -19,7 +21,22 @@ Built and maintained by [WUQU STAR](https://wuqustar.com/). Zero runtime depende
 
 ## Quick start
 
-Open `index.html` directly in a browser, or include the engine scripts in any page:
+**Node.js:**
+
+```bash
+npm i ziwei-bazi-kline
+```
+
+```js
+import { generateChart } from 'ziwei-bazi-kline';
+const { chart, resolved } = generateChart({
+  year: 1985, month: 5, day: 8, hour: 10, minute: 30,
+  gender: 'male', country: 'US', birthplace: '纽约', enabled: true
+});
+console.log(chart.chineseDate); // 乙丑 辛巳 丁未 乙巳
+```
+
+**Browser:** open [Live Demo](https://wuqustar.github.io/ziwei-bazi-kline/) or `index.html` directly, or include the engine scripts in any page:
 
 ```html
 <script src="src/engine/places-world.js"></script>
@@ -52,6 +69,16 @@ Open `index.html` directly in a browser, or include the engine scripts in any pa
 | `src/engine/lunar.js` | `AeonLunar` | Lunar calendar helpers |
 | `src/engine/bazhai.js` | `AeonBazhai` | Eight Mansions feng shui |
 | `src/engine/meihua.js` | `AeonMeihua` | Meihua Yi Shu hexagrams |
+
+## Verification
+
+Fixed birth-chart vectors are checked against expected Four Pillars, Five-Element class, shichen range and True Solar Time correction:
+
+```bash
+npm test
+```
+
+Every vector can be reproduced on the [free online calculator](https://wuqustar.com/free-bazi-calculator/) — the same engine powers the online calculator, Lines of Fate and the Feng Shui Compass. Full field documentation is in [docs/API.md](docs/API.md).
 
 ## What is not open source
 

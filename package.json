@@ -1,0 +1,48 @@
+{
+  "name": "ziwei-bazi-kline",
+  "version": "1.0.0",
+  "description": "Deterministic browser-native BaZi (Four Pillars), Zi Wei Dou Shu and Lines of Fate charting engine with True Solar Time — by WUQU STAR",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./engine/*": "./src/engine/*"
+  },
+  "files": [
+    "index.mjs",
+    "index.html",
+    "src/engine",
+    "docs/API.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "bazi",
+    "four-pillars",
+    "ziwei-doushu",
+    "ziwei-bazi-kline",
+    "lines-of-fate",
+    "feng-shui",
+    "five-elements",
+    "chinese-astrology",
+    "chinese-calendar",
+    "true-solar-time",
+    "divination"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuqustar/ziwei-bazi-kline.git"
+  },
+  "homepage": "https://wuqustar.github.io/ziwei-bazi-kline/",
+  "bugs": {
+    "url": "https://github.com/wuqustar/ziwei-bazi-kline/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
