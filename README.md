@@ -21,11 +21,11 @@ Built and maintained by [WUQU STAR](https://wuqustar.com/). Zero runtime depende
 
 ## Screenshots
 
-Real output from the [Live Demo](https://wuqustar.github.io/ziwei-bazi-kline/) — every chart is reproducible from the same birth details.
+Real output from [wuqustar.com](https://wuqustar.com/free-bazi-calculator/) and the [Live Demo](https://wuqustar.github.io/ziwei-bazi-kline/) — every chart is reproducible from the same birth details.
 
-### Zi Wei Dou Shu · Twelve Palaces & Life Foundation
-Twelve palaces with star brightness and birth-year 四化, followed by plain-English Life Foundation cards.
-![Zi Wei Dou Shu — Twelve Palaces and Life Foundation](docs/screenshots/01-ziwei-foundation.png)
+### Zi Wei Dou Shu · Official Twelve Palaces Chart
+The standard chart with star brightness, birth-year 四化, Four Pillars at centre, True Solar Time and 大限 / 流年 / 流月 / 流日 / 流时 switches.
+![Zi Wei Dou Shu — Official Twelve Palaces chart with decade and annual switches](docs/screenshots/01-ziwei-foundation.png)
 
 ### BaZi · Four Pillars, Five Elements & Favourable Energy
 Four Pillars with the Day Master framed as "Your Energy", Five-Element distribution, favourable-element weights and the Ten Gods focus guide.
