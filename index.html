@@ -3,38 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aeon Bazi Engine — Demo</title>
+<title>WUQU STAR · Ziwei BaZi Kline — Live Demo</title>
 <style>
-  :root{--bg:#FBF9F5;--panel:#fff;--text:#1F1E1B;--sub:#7A756B;--line:#E5E0D6;--gold:#8A6100}
+  :root{--bg:#FBF9F5;--panel:#fff;--text:#1F1E1B;--sub:#7A756B;--line:#E5E0D6;--gold:#8A6100;--red:#B02A1E;--green:#1F7A55}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+  .wrap{max-width:980px;margin:0 auto;padding:44px 20px 80px}
   .kicker{font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
   h1{font:400 clamp(28px,5vw,42px)/1.25 Georgia,"Songti SC",serif;margin:14px 0 10px}
   .lead{color:var(--sub);margin:0 0 22px}
   .cta{display:inline-block;padding:10px 18px;background:var(--text);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.1em;margin-bottom:28px}
   .card{background:var(--panel);border:1px solid var(--line);padding:24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
   label{display:block;font-size:11px;letter-spacing:.12em;color:var(--sub);margin-bottom:5px}
   input,select{width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
   .full{grid-column:1/-1}
   button{margin-top:18px;padding:11px 26px;border:none;background:var(--text);color:#fff;font:inherit;letter-spacing:.14em;cursor:pointer}
-  .out{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:none}
+  .sec{margin-top:38px;display:none}
+  .sec.is-on{display:block}
+  .sec-hd{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--text);padding-bottom:10px;margin-bottom:16px;flex-wrap:wrap}
+  .sec-hd .idx{font:400 13px Georgia,serif;color:var(--gold);letter-spacing:.1em}
+  .sec-hd h2{font:400 22px/1.3 Georgia,"Songti SC",serif;margin:0}
+  .sec-hd .en{font-size:11px;letter-spacing:.16em;color:var(--sub);text-transform:uppercase}
+  .meta{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-bottom:14px}
+  .meta b{color:var(--text);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel)}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:10px;letter-spacing:.14em;color:var(--sub);font-weight:500;text-transform:uppercase}
+  .stars{font-size:12px}
+  .stars i{font-style:normal;color:var(--gold);font-size:10px;margin-left:4px}
   .pillars{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .pillar{border:1px solid var(--line);padding:10px 16px;text-align:center;min-width:72px}
-  .pillar b{display:block;font:24px/1.3 Georgia,"Songti SC",serif}
+  .pillar{border:1px solid var(--line);padding:10px 18px;text-align:center;min-width:84px;background:var(--panel)}
+  .pillar b{display:block;font:26px/1.3 Georgia,"Songti SC",serif}
   .pillar span{font-size:10px;letter-spacing:.14em;color:var(--sub)}
   .pillar.is-day{border-color:var(--gold);color:var(--gold)}
-  pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--sub);background:var(--bg);padding:12px;border:1px solid var(--line)}
-  .fine{font-size:11px;color:var(--sub);margin-top:24px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .tile{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+  .tile h3{font:400 13px Georgia,"Songti SC",serif;margin:0 0 6px;color:var(--gold)}
+  .tile p{margin:2px 0;font-size:12px;color:var(--sub)}
+  .tile p b{color:var(--text)}
+  .match-ok{color:var(--green);font-weight:600}
+  .match-no{color:var(--red);font-weight:600}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px;color:var(--sub);background:var(--bg);padding:12px;border:1px solid var(--line);margin:10px 0 0}
+  .fine{font-size:11px;color:var(--sub);margin-top:26px}
   a{color:var(--gold)}
+  @media(max-width:640px){table{font-size:11.5px}th,td{padding:7px 6px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="kicker">WUQU STAR · Open Engine</div>
-  <h1>Aeon Bazi Engine</h1>
-  <p class="lead">Deterministic Four Pillars &amp; Zi Wei Dou Shu charting — True Solar Time, solar-term month boundaries, historical DST.</p>
+  <h1>Ziwei BaZi Kline Engine</h1>
+  <p class="lead">Deterministic Four Pillars, Zi Wei Dou Shu, BaZhai Feng Shui and Meihua Yi Shu — True Solar Time, solar-term month boundaries, historical DST. No dependencies, no backend.</p>
   <a class="cta" href="https://wuqustar.com/free-bazi-calculator/" target="_blank" rel="noopener">TRY THE FULL ONLINE CALCULATOR →</a>
 
   <div class="card">
@@ -44,11 +64,36 @@
       <div><label for="birth-country">Country</label><select id="birth-country"></select></div>
       <div><label for="birth-city">City</label><select id="birth-city"></select></div>
       <div><label for="gender">Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+      <div><label for="door-degree">Door Facing (°, for BaZhai)</label><input type="number" id="door-degree" value="180" min="0" max="359.9" step="0.1"></div>
       <div class="full"><label><input type="checkbox" id="true-solar" checked> Enable True Solar Time correction</label></div>
     </div>
-    <button type="button" id="go">GENERATE CHART</button>
-    <div class="out" id="out"></div>
+    <button type="button" id="go">GENERATE ALL CHARTS</button>
   </div>
+
+  <section class="sec" id="sec-ziwei">
+    <div class="sec-hd"><span class="idx">01</span><h2>紫微斗数 · Zi Wei Dou Shu</h2><span class="en">Twelve Palaces</span></div>
+    <div class="meta" id="ziwei-meta"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Palace</th><th>Stem / Branch</th><th>Major Stars</th><th>Decade</th></tr></thead><tbody id="ziwei-body"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="sec-bazi">
+    <div class="sec-hd"><span class="idx">02</span><h2>八字 · Four Pillars</h2><span class="en">BaZi &amp; True Solar Time</span></div>
+    <div class="meta" id="bazi-meta"></div>
+    <div class="pillars" id="bazi-pillars"></div>
+    <pre id="bazi-resolved"></pre>
+  </section>
+
+  <section class="sec" id="sec-bazhai">
+    <div class="sec-hd"><span class="idx">03</span><h2>八宅风水 · BaZhai Feng Shui</h2><span class="en">House &amp; Life Gua</span></div>
+    <div class="tiles" id="bazhai-tiles"></div>
+    <pre id="bazhai-stars"></pre>
+  </section>
+
+  <section class="sec" id="sec-meihua">
+    <div class="sec-hd"><span class="idx">04</span><h2>梅花易数 · Meihua Yi Shu</h2><span class="en">Time-Based Hexagram</span></div>
+    <div class="tiles" id="meihua-tiles"></div>
+    <pre id="meihua-process"></pre>
+  </section>
 
   <p class="fine">Also online: <a href="https://wuqustar.com/destiny/" target="_blank" rel="noopener">Lines of Fate</a> ·
     <a href="https://wuqustar.com/fengshui/" target="_blank" rel="noopener">Feng Shui Compass</a> ·
@@ -67,6 +112,11 @@
 (function () {
   var cSel = document.getElementById('birth-country');
   var citySel = document.getElementById('birth-city');
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function fillCities() {
     citySel.innerHTML = '';
     if (cSel.value === 'CN' && window.AeonBirthplaces) {
@@ -87,27 +137,76 @@
   cSel.addEventListener('change', fillCities);
   fillCities();
 
+  function show(id) { document.getElementById(id).classList.add('is-on'); }
+  function txt(id, s) { document.getElementById(id).textContent = s; }
+  function html(id, s) { document.getElementById(id).innerHTML = s; }
+
   document.getElementById('go').addEventListener('click', function () {
-    var d = document.getElementById('birth-date').value.split('-');
-    var t = document.getElementById('birth-time').value.split(':');
+    var dv = document.getElementById('birth-date').value.split('-');
+    var tv = document.getElementById('birth-time').value.split(':');
     var input = {
-      year: +d[0], month: +d[1], day: +d[2], hour: +t[0], minute: +t[1],
+      year: +dv[0], month: +dv[1], day: +dv[2], hour: +tv[0], minute: +tv[1],
       gender: document.getElementById('gender').value,
       country: cSel.value, birthplace: citySel.value,
       enabled: document.getElementById('true-solar').checked
     };
     var res = window.AeonAstro.generateChart(input);
-    var parts = res.chart.chineseDate.trim().split(/\s+/);
-    var names = ['Year', 'Month', 'Day', 'Hour'];
-    var html = '<div class="pillars">' + parts.map(function (p, i) {
-      return '<div class="pillar' + (i === 2 ? ' is-day' : '') + '"><span>' + names[i] + '</span><b>' + p + '</b></div>';
-    }).join('') + '</div>'
-      + '<div>Solar date: ' + res.chart.solarDate + ' · ' + res.chart.timeRange
-      + ' · Five-Element class: ' + res.chart.fiveElementsClass + '</div>'
-      + '<pre>' + JSON.stringify(res.resolved, null, 2) + '</pre>';
-    var out = document.getElementById('out');
-    out.innerHTML = html;
-    out.style.display = 'block';
+    var chart = res.chart, resolved = res.resolved;
+    var parts = chart.chineseDate.trim().split(/\s+/);
+
+    /* 01 · 紫微斗数 */
+    html('ziwei-meta', '<span>Soul / Body: <b>' + esc(chart.soul) + ' · ' + esc(chart.body) + '</b></span>'
+      + '<span>Five-Element Class: <b>' + esc(chart.fiveElementsClass) + '</b></span>'
+      + '<span>Zodiac: <b>' + esc(chart.zodiac) + '</b></span>');
+    html('ziwei-body', chart.palaces.map(function (p) {
+      var stars = (p.majorStars || []).map(function (s) {
+        return esc(s.name) + '<i>' + esc(s.brightness || '') + (s.mutagen ? ' 化' + esc(s.mutagen) : '') + '</i>';
+      }).join(' · ');
+      var dr = p.decadal && p.decadal.range ? p.decadal.range[0] + '–' + p.decadal.range[1] : '';
+      return '<tr><td><b>' + esc(p.name) + '</b>' + (p.isBodyPalace ? ' <i style="color:#8A6100">(身)</i>' : '') + '</td>'
+        + '<td>' + esc(p.heavenlyStem) + ' ' + esc(p.earthlyBranch) + '</td>'
+        + '<td class="stars">' + stars + '</td><td>' + esc(dr) + '</td></tr>';
+    }).join(''));
+
+    /* 02 · 八字 */
+    html('bazi-meta', '<span>Solar: <b>' + esc(chart.solarDate) + ' ' + esc(chart.timeRange) + '</b></span>'
+      + '<span>Lunar: <b>' + esc(chart.lunarDate) + '</b></span>'
+      + '<span>Day Master: <b>' + esc(parts[2] ? parts[2].charAt(0) : '') + '</b></span>');
+    var labels = ['Year', 'Month', 'Day', 'Hour'];
+    html('bazi-pillars', parts.map(function (p, i) {
+      return '<div class="pillar' + (i === 2 ? ' is-day' : '') + '"><span>' + labels[i] + '</span><b>' + esc(p) + '</b></div>';
+    }).join(''));
+    txt('bazi-resolved', JSON.stringify(resolved, null, 2));
+
+    /* 03 · 八宅风水 */
+    var deg = parseFloat(document.getElementById('door-degree').value);
+    var bz = window.AeonBazhai.generateBazhai({ birthYear: input.year, gender: input.gender, doorDegree: isNaN(deg) ? 180 : deg });
+    var ok = bz.match && bz.match.matched;
+    html('bazhai-tiles', ''
+      + '<div class="tile"><h3>门向 · Door</h3><p><b>' + esc(bz.door.dir) + '</b> ' + esc(bz.door.mountain) + ' (' + esc(bz.door.degreeText) + ')</p><p>门卦 ' + esc(bz.door.gua) + '</p></div>'
+      + '<div class="tile"><h3>宅卦 · House Gua</h3><p><b>' + esc(bz.house.name) + '</b> · ' + esc(bz.house.group) + '</p><p>伏位 ' + esc(bz.house.fuweiDir) + '</p></div>'
+      + '<div class="tile"><h3>命卦 · Life Gua</h3><p><b>' + esc(bz.ming.name) + '</b> · ' + esc(bz.ming.group) + '</p><p>' + esc(bz.ming.gender) + ' · ' + esc(bz.ming.birthYear) + '</p></div>'
+      + '<div class="tile"><h3>匹配 · Match</h3><p class="' + (ok ? 'match-ok' : 'match-no') + '">' + (ok ? '东四宅配东四命 / 西四宅配西四命' : '宅卦与命卦不同组') + '</p></div>');
+    txt('bazhai-stars', '命卦八方星位 · Life Gua stars\n' + JSON.stringify(bz.ming.stars, null, 2)
+      + '\n\n宅卦八方星位 · House Gua stars\n' + JSON.stringify(bz.house.stars, null, 2));
+
+    /* 04 · 梅花易数 */
+    var d = window.AeonMeihua.divinateByTime({ year: resolved.year, month: resolved.month, day: resolved.day, hour: resolved.hour });
+    var yueLing = parts[1] ? parts[1].charAt(1) : '寅';
+    var a = window.AeonMeihua.analyze({
+      method: 'time', methodName: 'Time',
+      input: dv.join('-') + ' ' + tv.join(':'),
+      upper: d.upper, lower: d.lower, dongYao: d.dongYao,
+      yueLing: yueLing, process: d.process
+    });
+    html('meihua-tiles', ''
+      + '<div class="tile"><h3>本卦 · Primary</h3><p><b>' + esc(a.ben && a.ben.name) + '</b></p><p>' + esc(a.ben && a.ben.upper) + ' 上 · ' + esc(a.ben && a.ben.lower) + ' 下</p></div>'
+      + '<div class="tile"><h3>互卦 · Nuclear</h3><p><b>' + esc(a.hu && a.hu.name) + '</b></p></div>'
+      + '<div class="tile"><h3>变卦 · Changed</h3><p><b>' + esc(a.bian && a.bian.name) + '</b></p></div>'
+      + '<div class="tile"><h3>体用 · Ti / Yong</h3><p>动爻 <b>' + esc(d.dongYao) + '</b> · 月令 <b>' + esc(yueLing) + '</b></p><p>' + esc(a.season || '') + '</p></div>');
+    txt('meihua-process', (d.process || []).join('\n'));
+
+    ['sec-ziwei', 'sec-bazi', 'sec-bazhai', 'sec-meihua'].forEach(show);
   });
 })();
 </script>
